@@ -5,28 +5,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GroupOut | Youccy</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#090909;--card:#171717;--white:#f5f5f5;--gray:#aaa;--line:#ffffff26}
-body{
- background-color:#080808;
- background-image:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.90)),url("./sfondo-vagabond.webp");
- background-position:center center;background-size:cover;background-attachment:fixed;background-repeat:no-repeat;
- color:var(--white);font-family:Arial,sans-serif;min-height:100vh
-}
+body{background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.9)),url("./OIP%20(6)(3).webp") center/cover fixed;color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
 button,input,select{font:inherit}
 button{cursor:pointer;border:0;transition:.2s}
 button:hover{transform:translateY(-2px);filter:brightness(.85)}
-header{height:76px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(5,5,5,.88);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+header{height:76px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;background:#080808e8;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;min-width:48px;overflow:hidden;border:1px solid rgba(255,255,255,.85);border-radius:13px;background:#111;box-shadow:0 0 0 3px #ffffff12,0 5px 18px #000;display:block}
+.logo{height:48px;width:48px;min-width:48px;overflow:hidden;border:1px solid white;border-radius:13px;background:#111;box-shadow:0 5px 18px #000}
 .logo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 55%;filter:grayscale(1) contrast(1.12)}
 .brand h1{font-size:22px}
 .brand p{font-size:11px;color:#999;margin-top:3px}
 .organizer{padding:12px 16px;border-radius:10px;background:#eee;color:#080808;font-weight:bold}
 main{max-width:1100px;margin:auto;padding:28px 20px}
-.hero{min-height:390px;border-radius:20px;overflow:hidden;position:relative;display:flex;align-items:end;padding:35px;background-image:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.30)),url("./sfondo-vagabond.webp");background-position:center 48%;background-size:cover;border:1px solid #ffffff30;box-shadow:0 20px 50px #000}
+.hero{min-height:390px;border-radius:20px;overflow:hidden;position:relative;display:flex;align-items:end;padding:35px;background:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.30)),url("./OIP%20(6)(3).webp") center 48%/cover;border:1px solid #ffffff30;box-shadow:0 20px 50px #000}
 .hero h2{font-size:clamp(34px,6vw,57px);line-height:1.04;margin:14px 0}
 .hero p{color:#ddd;line-height:1.6;max-width:470px}
 .kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#ddd}
@@ -35,7 +29,7 @@ main{max-width:1100px;margin:auto;padding:28px 20px}
 .intro h2{font-size:25px;margin-bottom:8px}
 .intro p,.muted{color:var(--gray);font-size:14px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{background:rgba(12,12,12,.88);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 12px 35px #0007;backdrop-filter:blur(8px)}
+.card{background:rgba(12,12,12,.9);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 12px 35px #0007;backdrop-filter:blur(8px)}
 .card h3{font-size:20px;margin-bottom:12px}
 .card p{margin-bottom:13px}
 .full{grid-column:1/-1}
@@ -51,21 +45,18 @@ input::placeholder{color:#777}
 .list{display:grid;gap:9px;margin-top:14px}
 .item{background:#242424;border:1px solid #ffffff16;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .item span{overflow-wrap:anywhere}
-.tag{font-size:11px;color:#aaa}
 .tabs{display:flex;gap:8px;margin:15px 0}
 .tabs button{flex:1}
 .active{background:#eee!important;color:#080808!important}
 .result{padding:15px;margin-top:10px;border-radius:11px;background:#252525;border:1px solid #ffffff24}
 .result strong{display:block;margin-bottom:5px}
 .dice{font-size:55px;text-align:center;margin:10px}
-.destination{background-image:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88)),url("./sfondo-vagabond.webp");background-position:center;background-size:cover;border:1px solid #ffffff30}
+.destination{background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88)),url("./OIP%20(6)(3).webp") center/cover;border:1px solid #ffffff30}
 .destination-result{font-size:27px;font-weight:900;text-align:center;padding:22px 10px;overflow-wrap:anywhere}
 footer{text-align:center;padding:30px;color:#777;font-size:11px;letter-spacing:3px}
-
-/* PASSWORD */
-#siteLock{position:fixed;inset:0;z-index:999999;background-image:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.91)),url("./sfondo-vagabond.webp");background-position:center;background-size:cover;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;padding:20px}
+#siteLock{position:fixed;inset:0;z-index:999999;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.91)),url("./OIP%20(6)(3).webp") center/cover;display:flex;align-items:center;justify-content:center;padding:20px}
 .lockbox{width:100%;max-width:400px;padding:34px 25px;background:rgba(12,12,12,.94);border:1px solid #ffffff40;border-radius:22px;text-align:center;box-shadow:0 25px 80px #000;backdrop-filter:blur(8px)}
-.locklogo{width:82px;height:82px;overflow:hidden;border-radius:20px;border:2px solid #fff;background:#111;display:block;margin:0 auto 18px;box-shadow:0 8px 28px #000}
+.locklogo{width:82px;height:82px;overflow:hidden;border-radius:20px;border:2px solid white;background:#111;display:block;margin:0 auto 18px;box-shadow:0 8px 28px #000}
 .locklogo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 55%;filter:grayscale(1) contrast(1.12)}
 .lockbox h2{font-size:29px;margin-bottom:8px}
 .lockbox p{font-size:14px;color:#aaa;line-height:1.5}
@@ -86,12 +77,11 @@ footer{text-align:center;padding:30px;color:#777;font-size:11px;letter-spacing:3
 }
 </style>
 </head>
-
 <body>
 
 <div id="siteLock">
  <div class="lockbox">
-  <div class="locklogo"><img src="./logo-musashi.jpg" alt="GroupOut logo"></div>
+  <div class="locklogo"><img src="./wp14890318%283%29.jpg" alt="GroupOut"></div>
   <h2>GroupOut</h2>
   <p>Accesso riservato. Inserisci la password per entrare.</p>
   <form id="unlockForm">
@@ -105,11 +95,8 @@ footer{text-align:center;padding:30px;color:#777;font-size:11px;letter-spacing:3
 
 <header>
  <div class="brand">
-  <div class="logo"><img src="./logo-musashi.jpg" alt="GroupOut logo"></div>
-  <div>
-   <h1>GroupOut</h1>
-   <p>Le uscite si organizzano insieme.</p>
-  </div>
+  <div class="logo"><img src="./wp14890318%283%29.jpg" alt="GroupOut"></div>
+  <div><h1>GroupOut</h1><p>Le uscite si organizzano insieme.</p></div>
  </div>
  <button class="organizer" id="lockButton">🔒 Blocca sito</button>
 </header>
@@ -208,258 +195,203 @@ footer{text-align:center;padding:30px;color:#777;font-size:11px;letter-spacing:3
 
 const PASSWORD = "cami6767";
 const CITIES = ["Arzignano","Casa Came","Casa Ceretta","Valdagno","Vicenza","Casa Elisa V."];
-
-const DEFAULT_TASKS = [
- "Guidatore",
- "Organizzatore ristorante",
- "Cassiere / Gestione soldi",
- "Playlist musica",
- "Foto e video"
-];
-
+const DEFAULT_TASKS = ["Guidatore","Organizzatore ristorante","Cassiere / Gestione soldi","Playlist musica","Foto e video"];
 const $ = id => document.getElementById(id);
 
-function load(key, fallback) {
- try {
-  const value = JSON.parse(localStorage.getItem(key));
-  return value ?? fallback;
- } catch {
-  return fallback;
- }
+function load(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}
+ catch{return fallback}
 }
 
-let people = load("groupout_people", []);
-let tasks = load("groupout_tasks", DEFAULT_TASKS);
-let results = load("groupout_results", []);
-let destination = load("groupout_destination", "");
-let unlocked = false;
+let people=load("groupout_people",[]);
+let tasks=load("groupout_tasks",DEFAULT_TASKS);
+let results=load("groupout_results",[]);
+let destination=load("groupout_destination","");
+let unlocked=false;
 
-function save() {
- localStorage.setItem("groupout_people", JSON.stringify(people));
- localStorage.setItem("groupout_tasks", JSON.stringify(tasks));
- localStorage.setItem("groupout_results", JSON.stringify(results));
- localStorage.setItem("groupout_destination", JSON.stringify(destination));
+function save(){
+ localStorage.setItem("groupout_people",JSON.stringify(people));
+ localStorage.setItem("groupout_tasks",JSON.stringify(tasks));
+ localStorage.setItem("groupout_results",JSON.stringify(results));
+ localStorage.setItem("groupout_destination",JSON.stringify(destination));
 }
 
-function makeItem(text, actionText, action) {
- const el = document.createElement("div");
- el.className = "item";
- const label = document.createElement("span");
- label.textContent = text;
- const button = document.createElement("button");
- button.className = "danger";
- button.textContent = actionText;
- button.addEventListener("click", action);
- el.append(label, button);
+function makeItem(text,actionText,action){
+ const el=document.createElement("div");
+ el.className="item";
+ const label=document.createElement("span");
+ label.textContent=text;
+ const button=document.createElement("button");
+ button.className="danger";
+ button.textContent=actionText;
+ button.addEventListener("click",action);
+ el.append(label,button);
  return el;
 }
 
-function updateSelects() {
- $("manualPerson").innerHTML = "";
- $("manualTask").innerHTML = "";
- $("citySelect").innerHTML = "";
-
- people.forEach(person => {
-  const option = document.createElement("option");
-  option.value = person;
-  option.textContent = person;
+function updateSelects(){
+ $("manualPerson").innerHTML="";
+ $("manualTask").innerHTML="";
+ $("citySelect").innerHTML="";
+ people.forEach(person=>{
+  const option=document.createElement("option");
+  option.value=person;option.textContent=person;
   $("manualPerson").append(option);
  });
-
- tasks.forEach(task => {
-  const option = document.createElement("option");
-  option.value = task;
-  option.textContent = task;
+ tasks.forEach(task=>{
+  const option=document.createElement("option");
+  option.value=task;option.textContent=task;
   $("manualTask").append(option);
  });
-
- CITIES.forEach(city => {
-  const option = document.createElement("option");
-  option.value = city;
-  option.textContent = city;
+ CITIES.forEach(city=>{
+  const option=document.createElement("option");
+  option.value=city;option.textContent=city;
   $("citySelect").append(option);
  });
 }
 
-function render() {
- $("peopleList").innerHTML = "";
- $("taskList").innerHTML = "";
-
- people.forEach((person, index) => {
-  $("peopleList").append(makeItem(person, "Rimuovi", () => {
-   people.splice(index, 1);
-   results = results.filter(r => r.person !== person);
-   save();
-   render();
+function render(){
+ $("peopleList").innerHTML="";
+ $("taskList").innerHTML="";
+ people.forEach((person,index)=>{
+  $("peopleList").append(makeItem(person,"Rimuovi",()=>{
+   people.splice(index,1);
+   results=results.filter(r=>r.person!==person);
+   save();render();
   }));
  });
-
- tasks.forEach((task, index) => {
-  $("taskList").append(makeItem(task, "Rimuovi", () => {
-   tasks.splice(index, 1);
-   results = results.filter(r => r.task !== task);
-   save();
-   render();
+ tasks.forEach((task,index)=>{
+  $("taskList").append(makeItem(task,"Rimuovi",()=>{
+   tasks.splice(index,1);
+   results=results.filter(r=>r.task!==task);
+   save();render();
   }));
  });
-
- $("peopleCount").textContent =
-  people.length + (people.length === 1 ? " partecipante" : " partecipanti");
-
- $("results").innerHTML = "";
- results.forEach(result => {
-  const box = document.createElement("div");
-  box.className = "result";
-  const name = document.createElement("strong");
-  name.textContent = "👤 " + result.person;
-  const task = document.createElement("span");
-  task.textContent = "🎯 " + result.task;
-  box.append(name, task);
+ $("peopleCount").textContent=people.length+(people.length===1?" partecipante":" partecipanti");
+ $("results").innerHTML="";
+ results.forEach(result=>{
+  const box=document.createElement("div");
+  box.className="result";
+  const name=document.createElement("strong");
+  name.textContent="👤 "+result.person;
+  const task=document.createElement("span");
+  task.textContent="🎯 "+result.task;
+  box.append(name,task);
   $("results").append(box);
  });
-
- $("cityResult").textContent = destination
-  ? "📍 " + destination
-  : "Destinazione da decidere";
-
+ $("cityResult").textContent=destination?"📍 "+destination:"Destinazione da decidere";
  updateSelects();
 }
 
-$("peopleForm").addEventListener("submit", e => {
+$("peopleForm").addEventListener("submit",e=>{
  e.preventDefault();
- const name = $("personInput").value.trim();
- if (!name) return;
-
- if (people.some(p => p.toLowerCase() === name.toLowerCase())) {
-  alert("Questo partecipante esiste già.");
-  return;
+ const name=$("personInput").value.trim();
+ if(!name)return;
+ if(people.some(p=>p.toLowerCase()===name.toLowerCase())){
+  alert("Questo partecipante esiste già.");return;
  }
-
  people.push(name);
- $("personInput").value = "";
- save();
- render();
+ $("personInput").value="";
+ save();render();
 });
 
-$("taskForm").addEventListener("submit", e => {
+$("taskForm").addEventListener("submit",e=>{
  e.preventDefault();
- if (!unlocked) return;
-
- const task = $("taskInput").value.trim();
- if (!task) return;
-
- if (tasks.some(t => t.toLowerCase() === task.toLowerCase())) {
-  alert("Questo compito esiste già.");
-  return;
+ if(!unlocked)return;
+ const task=$("taskInput").value.trim();
+ if(!task)return;
+ if(tasks.some(t=>t.toLowerCase()===task.toLowerCase())){
+  alert("Questo compito esiste già.");return;
  }
-
  tasks.push(task);
- $("taskInput").value = "";
- save();
- render();
+ $("taskInput").value="";
+ save();render();
 });
 
-function assign(person, task) {
- results.push({person, task});
- save();
- render();
+function assign(person,task){
+ results.push({person,task});
+ save();render();
 }
 
-$("rollTask").addEventListener("click", () => {
- if (!people.length || !tasks.length) {
-  alert("Aggiungi prima partecipanti e compiti.");
-  return;
+$("rollTask").addEventListener("click",()=>{
+ if(!people.length||!tasks.length){
+  alert("Aggiungi prima partecipanti e compiti.");return;
  }
-
- const shuffledPeople = [...people].sort(() => Math.random() - .5);
- const shuffledTasks = [...tasks].sort(() => Math.random() - .5);
-
- shuffledPeople.forEach((person, index) => {
-  assign(person, shuffledTasks[index % shuffledTasks.length]);
+ const shuffledPeople=[...people].sort(()=>Math.random()-.5);
+ const shuffledTasks=[...tasks].sort(()=>Math.random()-.5);
+ results=[];
+ shuffledPeople.forEach((person,index)=>{
+  results.push({person,task:shuffledTasks[index%shuffledTasks.length]});
  });
+ save();render();
 });
 
-$("manualAssign").addEventListener("click", () => {
- const person = $("manualPerson").value;
- const task = $("manualTask").value;
- if (!person || !task) {
-  alert("Seleziona partecipante e compito.");
-  return;
- }
- assign(person, task);
+$("manualAssign").addEventListener("click",()=>{
+ const person=$("manualPerson").value;
+ const task=$("manualTask").value;
+ if(!person||!task){alert("Seleziona partecipante e compito.");return}
+ assign(person,task);
 });
 
-function setTaskMode(mode) {
- const dice = mode === "dice";
- $("diceSection").classList.toggle("hidden", !dice);
- $("manualSection").classList.toggle("hidden", dice);
- $("diceMode").classList.toggle("active", dice);
- $("manualMode").classList.toggle("active", !dice);
+function setTaskMode(mode){
+ const dice=mode==="dice";
+ $("diceSection").classList.toggle("hidden",!dice);
+ $("manualSection").classList.toggle("hidden",dice);
+ $("diceMode").classList.toggle("active",dice);
+ $("manualMode").classList.toggle("active",!dice);
 }
+$("diceMode").onclick=()=>setTaskMode("dice");
+$("manualMode").onclick=()=>setTaskMode("manual");
 
-$("diceMode").onclick = () => setTaskMode("dice");
-$("manualMode").onclick = () => setTaskMode("manual");
-
-function setCityMode(mode) {
- const dice = mode === "dice";
- $("cityDice").classList.toggle("hidden", !dice);
- $("cityManual").classList.toggle("hidden", dice);
- $("cityDiceMode").classList.toggle("active", dice);
- $("cityManualMode").classList.toggle("active", !dice);
+function setCityMode(mode){
+ const dice=mode==="dice";
+ $("cityDice").classList.toggle("hidden",!dice);
+ $("cityManual").classList.toggle("hidden",dice);
+ $("cityDiceMode").classList.toggle("active",dice);
+ $("cityManualMode").classList.toggle("active",!dice);
 }
+$("cityDiceMode").onclick=()=>setCityMode("dice");
+$("cityManualMode").onclick=()=>setCityMode("manual");
 
-$("cityDiceMode").onclick = () => setCityMode("dice");
-$("cityManualMode").onclick = () => setCityMode("manual");
-
-function chooseCity(city) {
- destination = city;
- save();
- render();
+function chooseCity(city){
+ destination=city;save();render();
 }
-
-$("rollCity").onclick = () => {
- const city = CITIES[Math.floor(Math.random() * CITIES.length)];
- chooseCity(city);
+$("rollCity").onclick=()=>{
+ chooseCity(CITIES[Math.floor(Math.random()*CITIES.length)]);
 };
+$("confirmCity").onclick=()=>chooseCity($("citySelect").value);
 
-$("confirmCity").onclick = () => chooseCity($("citySelect").value);
-
-$("copySummary").onclick = async () => {
- let message = "⚔️ GROUPOUT\n\n";
- message += "PARTECIPANTI\n";
- message += people.length ? people.map(p => "• " + p).join("\n") : "Nessuno";
- message += "\n\nCOMPITI\n";
- message += results.length
-  ? results.map(r => "• " + r.person + ": " + r.task).join("\n")
-  : "Nessun compito assegnato";
- message += "\n\nDESTINAZIONE\n" + (destination || "Da decidere");
-
- try {
+$("copySummary").onclick=async()=>{
+ let message="⚔️ GROUPOUT\n\nPARTECIPANTI\n";
+ message+=people.length?people.map(p=>"• "+p).join("\n"):"Nessuno";
+ message+="\n\nCOMPITI\n";
+ message+=results.length?results.map(r=>"• "+r.person+": "+r.task).join("\n"):"Nessun compito assegnato";
+ message+="\n\nDESTINAZIONE\n"+(destination||"Da decidere");
+ try{
   await navigator.clipboard.writeText(message);
-  $("copyMessage").textContent = "Riepilogo copiato! Incollalo su WhatsApp.";
- } catch {
-  $("copyMessage").textContent = "Copia non disponibile in questo browser.";
+  $("copyMessage").textContent="Riepilogo copiato! Incollalo su WhatsApp.";
+ }catch{
+  $("copyMessage").textContent="Copia non disponibile in questo browser.";
  }
 };
 
-/* ACCESSO PASSWORD */
-$("unlockForm").addEventListener("submit", e => {
+$("unlockForm").addEventListener("submit",e=>{
  e.preventDefault();
- if ($("password").value === PASSWORD) {
-  unlocked = true;
+ if($("password").value===PASSWORD){
+  unlocked=true;
   $("siteLock").classList.add("hidden");
-  $("error").textContent = "";
-  $("password").value = "";
- } else {
-  $("error").textContent = "Password errata. Riprova.";
-  $("password").value = "";
+  $("error").textContent="";
+  $("password").value="";
+ }else{
+  $("error").textContent="Password errata. Riprova.";
+  $("password").value="";
  }
 });
 
-$("lockButton").addEventListener("click", () => {
- unlocked = false;
+$("lockButton").addEventListener("click",()=>{
+ unlocked=false;
  $("siteLock").classList.remove("hidden");
- $("password").value = "";
+ $("password").value="";
  $("password").focus();
 });
 
