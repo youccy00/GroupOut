@@ -4,380 +4,485 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GroupOut</title>
+<title>GroupOut | Youccy</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#11111a;color:#f5f4fa;font-family:Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#090909;--card:#171717;--white:#f5f5f5;--gray:#aaa;--line:#ffffff26}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
 button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-header{height:75px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;background:#191925;border-bottom:1px solid #ffffff15}
-.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900}
-.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#7665ff,#ed5477);display:grid;place-items:center;font-size:21px;font-weight:900}
-button.primary{background:#7665ff;color:white;padding:13px 18px;border-radius:12px;font-weight:bold}
-button.secondary{background:#29283a;color:white;padding:12px 16px;border-radius:11px}
-button.danger{background:#a93250;color:white;padding:10px 14px;border-radius:10px}
-main{max-width:1100px;margin:auto;padding:35px 20px}
-.hero{min-height:220px;padding:35px;border-radius:24px;background:linear-gradient(110deg,#171724,#34264e);border:1px solid #ffffff18;margin-bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}
-.hero p{color:#c3bfd5;line-height:1.6}
-.hero-mark{font-size:90px;font-weight:900;color:#ffffff16}
+button{cursor:pointer;border:0;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(.85)}
+header{height:76px;padding:12px 6%;display:flex;align-items:center;justify-content:space-between;background:#080808;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{height:46px;width:46px;border-radius:13px;background:#fff;color:#080808;display:grid;place-items:center;font-size:23px;font-weight:1000;letter-spacing:-3px}
+.brand h1{font-size:22px}
+.brand p{font-size:11px;color:#999;margin-top:3px}
+.organizer{padding:12px 16px;border-radius:10px;background:#eee;color:#080808;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:28px 20px}
+.hero{min-height:390px;border-radius:20px;overflow:hidden;position:relative;display:flex;align-items:end;padding:35px;background:linear-gradient(90deg,#000e,#0005),url("musashi.jpg") center 38%/cover;border:1px solid #ffffff30;box-shadow:0 20px 50px #000}
+.hero h2{font-size:clamp(34px,6vw,57px);line-height:1.04;margin:14px 0}
+.hero p{color:#ddd;line-height:1.6;max-width:470px}
+.kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#ddd}
+.creator{margin-top:24px;font-size:11px;letter-spacing:2px;color:#ccc}
+.intro{margin:28px 0 18px}
+.intro h2{font-size:25px;margin-bottom:8px}
+.intro p,.muted{color:var(--gray);font-size:14px;line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{background:#1b1b29;border:1px solid #ffffff12;border-radius:20px;padding:23px;margin-bottom:18px}
-.card h2{margin:0 0 18px;font-size:21px}
-.muted{color:#aaa7bb;font-size:14px}
-input,select{width:100%;padding:13px;border-radius:11px;border:1px solid #ffffff20;background:#11111b;color:white;outline:none}
-input:focus,select:focus{border-color:#7665ff}
-.row{display:flex;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 12px 35px #0007}
+.card h3{font-size:20px;margin-bottom:12px}
+.card p{margin-bottom:13px}
+.full{grid-column:1/-1}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff35;background:#080808;color:white;outline:none}
+input:focus,select:focus{border-color:white}
+input::placeholder{color:#777}
+.row{display:flex;gap:9px}
 .row>*{flex:1;min-width:0}
-.list{display:grid;gap:9px;margin-top:15px}
-.person,.task{background:#252536;padding:12px 14px;border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.small{font-size:12px;color:#aaa7bb}
-.result{padding:16px;border-radius:13px;background:#28233e;margin-top:13px;border:1px solid #7665ff55}
-.result strong{color:#b9adff}
-.choice{display:flex;gap:9px;margin:12px 0}
-.choice button{flex:1}
-.active{background:#7665ff!important;color:white!important}
-footer{text-align:center;color:#77748a;padding:30px;font-size:12px;letter-spacing:2px}
-#siteLock{position:fixed;inset:0;z-index:999999;background:linear-gradient(135deg,#11111a,#30234c);display:flex;align-items:center;justify-content:center;padding:20px}
-.lockbox{width:100%;max-width:390px;background:#1d1c2b;border:1px solid #ffffff20;border-radius:24px;padding:35px 25px;text-align:center;box-shadow:0 20px 70px #0009}
-.locklogo{width:75px;height:75px;margin:auto auto 18px;border-radius:22px;background:linear-gradient(135deg,#7665ff,#ed5477);display:grid;place-items:center;font-size:31px;font-weight:900}
-.lockbox h1{margin:0 0 8px}
-.lockbox p{color:#aaa7bb;font-size:14px}
-.lockbox input{margin:20px 0 10px}
-.lockbox button{width:100%}
-#error{color:#ff718c;min-height:20px}
+.btn{padding:12px 16px;border-radius:10px;font-weight:bold}
+.primary{background:#eee;color:#080808}
+.secondary{background:#292929;color:white;border:1px solid #ffffff30}
+.danger{background:#76262b;color:white;padding:9px 12px;border-radius:8px}
+.list{display:grid;gap:9px;margin-top:14px}
+.item{background:#242424;border:1px solid #ffffff16;padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item span{overflow-wrap:anywhere}
+.tag{font-size:11px;color:#aaa}
+.tabs{display:flex;gap:8px;margin:15px 0}
+.tabs button{flex:1}
+.active{background:#eee!important;color:#080808!important}
+.result{padding:15px;margin-top:10px;border-radius:11px;background:#252525;border:1px solid #ffffff24}
+.result strong{display:block;margin-bottom:5px}
+.dice{font-size:55px;text-align:center;margin:10px}
+.destination{background:linear-gradient(#000b,#000e),url("vagabond-bg.webp") center/cover;border:1px solid #ffffff30}
+.destination-result{font-size:27px;font-weight:900;text-align:center;padding:22px 10px;overflow-wrap:anywhere}
+footer{text-align:center;padding:30px;color:#777;font-size:11px;letter-spacing:3px}
+
+/* PASSWORD */
+#siteLock{position:fixed;inset:0;z-index:999999;background:linear-gradient(#050505e8,#050505f5),url("vagabond-bg.webp") center/cover;display:flex;align-items:center;justify-content:center;padding:20px}
+.lockbox{width:100%;max-width:400px;padding:34px 25px;background:#151515ed;border:1px solid #ffffff40;border-radius:22px;text-align:center;box-shadow:0 25px 80px #000}
+.locklogo{width:75px;height:75px;margin:0 auto 18px;border-radius:19px;background:#eee;color:#080808;display:grid;place-items:center;font-size:31px;font-weight:1000;letter-spacing:-4px}
+.lockbox h2{font-size:29px;margin-bottom:8px}
+.lockbox p{font-size:14px;color:#aaa;line-height:1.5}
+.lockbox input{margin:22px 0 10px}
+.lockbox button{width:100%;padding:14px;border-radius:10px;background:#eee;color:#080808;font-weight:900}
+#error{color:#ff7777;min-height:23px;margin-top:10px}
+.lockcredit{margin-top:22px;font-size:10px;letter-spacing:3px;color:#777}
 .hidden{display:none!important}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:25px}.hero-mark{font-size:55px}.row{flex-wrap:wrap}.row>*{flex-basis:100%}}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .hero{min-height:350px;padding:23px;background-position:53% center}
+ .full{grid-column:auto}
+ header{padding:10px 15px}
+ .brand p{display:none}
+ .organizer{font-size:12px;padding:10px}
+ .row{flex-wrap:wrap}
+ .row>*{flex-basis:100%}
+}
 </style>
 </head>
+
 <body>
 
-<!-- ACCESSO OBBLIGATORIO -->
+<!-- BLOCCO PASSWORD -->
 <div id="siteLock">
-  <div class="lockbox">
-    <div class="locklogo">GO</div>
-    <h1>GroupOut</h1>
-    <p>Inserisci la password per accedere al gruppo.</p>
-    <form id="unlockForm">
-      <input id="sitePassword" type="password" placeholder="Password" autocomplete="current-password" required>
-      <button class="primary" type="submit">SBLOCCA IL SITO</button>
-    </form>
-    <p id="error"></p>
-    <div class="small">CREATO DA YOUCCY</div>
-  </div>
+ <div class="lockbox">
+  <div class="locklogo">GO</div>
+  <h2>GroupOut</h2>
+  <p>Accesso riservato. Inserisci la password per entrare.</p>
+  <form id="unlockForm">
+   <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+   <button type="submit">SBLOCCA IL SITO</button>
+  </form>
+  <p id="error"></p>
+  <div class="lockcredit">CREATO DA YOUCCY</div>
+ </div>
 </div>
 
 <header>
-  <div class="brand">
-    <div class="logo">GO</div>
-    <span>GroupOut</span>
+ <div class="brand">
+  <div class="logo">GO</div>
+  <div>
+   <h1>GroupOut</h1>
+   <p>Le uscite si organizzano insieme.</p>
   </div>
-  <button class="secondary" id="lockButton">Blocca sito</button>
+ </div>
+ <button class="organizer" id="lockButton">🔒 Blocca sito</button>
 </header>
 
 <main>
-  <section class="hero">
-    <div>
-      <div class="small">IL TUO GRUPPO · LE TUE USCITE</div>
-      <h1>Ogni uscita ha la sua storia.</h1>
-      <p>Organizza il gruppo, distribuisci i compiti e scegli la prossima destinazione.</p>
-    </div>
-    <div class="hero-mark">GO</div>
-  </section>
 
-  <div class="grid">
-    <section class="card">
-      <h2>Partecipanti</h2>
-      <div class="row">
-        <input id="personInput" placeholder="Nome partecipante">
-        <button class="primary" id="addPerson">Aggiungi</button>
-      </div>
-      <div id="peopleList" class="list"></div>
-    </section>
+<section class="hero">
+ <div>
+  <div class="kicker">La compagnia decide</div>
+  <h2>Ogni uscita<br>ha la sua storia.</h2>
+  <p>Raduna il gruppo. Assegna i compiti. Lancia il dado e scopri dove vi porterà il destino.</p>
+  <div class="creator">CREATO DA YOUCCY</div>
+ </div>
+</section>
 
-    <section class="card">
-      <h2>Compiti del gruppo</h2>
-      <div class="row">
-        <input id="taskInput" placeholder="Nuovo compito">
-        <button class="primary" id="addTask">Aggiungi</button>
-      </div>
-      <div id="taskList" class="list"></div>
-      <p class="muted">Aggiungi i compiti che il gruppo dovrà svolgere.</p>
-    </section>
+<section class="intro">
+ <h2>Organizza la prossima uscita.</h2>
+ <p>Aggiungi gli amici, prepara i compiti e scegli la destinazione.</p>
+</section>
+
+<div class="grid">
+
+<section class="card">
+ <h3>Partecipanti</h3>
+ <p class="muted">Chi parteciperà all'uscita?</p>
+ <form id="peopleForm" class="row">
+  <input id="personInput" maxlength="35" placeholder="Nome partecipante..." required>
+  <button class="btn primary">Aggiungi</button>
+ </form>
+ <div class="list" id="peopleList"></div>
+ <p class="muted" id="peopleCount"></p>
+</section>
+
+<section class="card">
+ <h3>Compiti dell'uscita</h3>
+ <p class="muted">Aggiungi o rimuovi i compiti del gruppo.</p>
+ <form id="taskForm" class="row">
+  <input id="taskInput" maxlength="45" placeholder="Nuovo compito..." required>
+  <button class="btn primary">Aggiungi</button>
+ </form>
+ <div class="list" id="taskList"></div>
+</section>
+
+<section class="card full">
+ <h3>Assegnazione compiti</h3>
+ <p class="muted">Scegli se lasciare decidere al dado o assegnare manualmente.</p>
+ <div class="tabs">
+  <button class="btn secondary active" id="diceMode">🎲 Dado</button>
+  <button class="btn secondary" id="manualMode">Scelta manuale</button>
+ </div>
+ <div id="diceSection">
+  <div class="dice">🎲</div>
+  <button class="btn primary" id="rollTask" style="width:100%">LANCIA IL DADO</button>
+ </div>
+ <div id="manualSection" class="hidden">
+  <div class="row">
+   <select id="manualPerson"></select>
+   <select id="manualTask"></select>
   </div>
+  <button class="btn primary" id="manualAssign" style="width:100%;margin-top:12px">ASSEGNA COMPITO</button>
+ </div>
+ <div id="results"></div>
+</section>
 
-  <section class="card">
-    <h2>Assegnazione compiti</h2>
-    <div class="choice">
-      <button class="secondary active" id="randomMode">Dado casuale</button>
-      <button class="secondary" id="manualMode">Scelta manuale</button>
-    </div>
-    <div id="randomAssignment">
-      <p class="muted">Il dado assegnerà casualmente un compito a un partecipante.</p>
-      <button class="primary" id="rollTask">🎲 Lancia il dado</button>
-    </div>
-    <div id="manualAssignment" class="hidden">
-      <div class="row">
-        <select id="manualPerson"></select>
-        <select id="manualTask"></select>
-      </div>
-      <button class="primary" id="assignManual" style="margin-top:12px">Assegna compito</button>
-    </div>
-    <div id="taskResults"></div>
-  </section>
+<section class="card destination full">
+ <h3>Destinazione della prossima uscita</h3>
+ <p class="muted">Dove andrà il gruppo questa volta?</p>
+ <div class="tabs">
+  <button class="btn secondary active" id="cityDiceMode">🎲 Dado</button>
+  <button class="btn secondary" id="cityManualMode">Scelta manuale</button>
+ </div>
+ <div id="cityDice">
+  <button class="btn primary" id="rollCity" style="width:100%">LANCIA IL DADO DESTINAZIONE</button>
+ </div>
+ <div id="cityManual" class="hidden">
+  <div class="row">
+   <select id="citySelect"></select>
+   <button class="btn primary" id="confirmCity">CONFERMA</button>
+  </div>
+ </div>
+ <div class="destination-result" id="cityResult">Destinazione da decidere</div>
+</section>
 
-  <section class="card">
-    <h2>Destinazione della prossima uscita</h2>
-    <p class="muted">Scegli una destinazione manualmente oppure lascia decidere al dado.</p>
-    <div class="choice">
-      <button class="secondary active" id="destinationDiceMode">🎲 Usa il dado</button>
-      <button class="secondary" id="destinationManualMode">Scelta manuale</button>
-    </div>
-    <div id="destinationDice">
-      <button class="primary" id="rollDestination">Lancia il dado destinazione</button>
-    </div>
-    <div id="destinationManual" class="hidden">
-      <div class="row">
-        <select id="destinationSelect"></select>
-        <button class="primary" id="confirmDestination">Conferma</button>
-      </div>
-    </div>
-    <div class="result" id="destinationResult">
-      Destinazione non ancora scelta.
-    </div>
-  </section>
+<section class="card full">
+ <h3>Riepilogo del gruppo</h3>
+ <p class="muted">Copia il riepilogo e invialo nella chat WhatsApp.</p>
+ <button class="btn primary" id="copySummary" style="width:100%">COPIA RIEPILOGO WHATSAPP</button>
+ <p id="copyMessage" class="muted" style="margin-top:12px"></p>
+</section>
 
-  <section class="card">
-    <h2>Riepilogo gruppo</h2>
-    <button class="primary" id="copySummary">Copia riepilogo per WhatsApp</button>
-    <p class="muted" id="copyMessage"></p>
-  </section>
+</div>
 </main>
 
 <footer>GROUPOUT · CREATO DA YOUCCY</footer>
 
 <script>
+(() => {
+"use strict";
+
 const PASSWORD = "cami6767";
-
-const $ = id => document.getElementById(id);
-let people = JSON.parse(localStorage.getItem("go_people") || "[]");
-let tasks = JSON.parse(localStorage.getItem("go_tasks") || "[]");
-let results = JSON.parse(localStorage.getItem("go_results") || "[]");
-let destination = localStorage.getItem("go_destination") || "";
-
-const destinations = [
-  "Arzignano",
-  "Casa Came",
-  "Casa Ceretta",
-  "Valdagno",
-  "Vicenza",
-  "Casa Elisa V."
+const CITIES = [
+ "Arzignano",
+ "Casa Came",
+ "Casa Ceretta",
+ "Valdagno",
+ "Vicenza",
+ "Casa Elisa V."
 ];
 
-function save(){
-  localStorage.setItem("go_people",JSON.stringify(people));
-  localStorage.setItem("go_tasks",JSON.stringify(tasks));
-  localStorage.setItem("go_results",JSON.stringify(results));
-  localStorage.setItem("go_destination",destination);
+const DEFAULT_TASKS = [
+ "Guidatore",
+ "Organizzatore ristorante",
+ "Cassiere / Gestione soldi",
+ "Playlist musica",
+ "Foto e video"
+];
+
+const $ = id => document.getElementById(id);
+
+function load(key, fallback) {
+ try {
+  const value = JSON.parse(localStorage.getItem(key));
+  return value ?? fallback;
+ } catch {
+  return fallback;
+ }
 }
 
-function unlock(){
+let people = load("groupout_people", []);
+let tasks = load("groupout_tasks", DEFAULT_TASKS);
+let results = load("groupout_results", []);
+let destination = load("groupout_destination", "");
+let unlocked = false;
+
+function save() {
+ localStorage.setItem("groupout_people", JSON.stringify(people));
+ localStorage.setItem("groupout_tasks", JSON.stringify(tasks));
+ localStorage.setItem("groupout_results", JSON.stringify(results));
+ localStorage.setItem("groupout_destination", JSON.stringify(destination));
+}
+
+function makeItem(text, actionText, action) {
+ const el = document.createElement("div");
+ el.className = "item";
+
+ const label = document.createElement("span");
+ label.textContent = text;
+
+ const button = document.createElement("button");
+ button.className = "danger";
+ button.textContent = actionText;
+ button.addEventListener("click", action);
+
+ el.append(label, button);
+ return el;
+}
+
+function updateSelects() {
+ $("manualPerson").innerHTML = "";
+ $("manualTask").innerHTML = "";
+ $("citySelect").innerHTML = "";
+
+ people.forEach(person => {
+  const option = document.createElement("option");
+  option.value = person;
+  option.textContent = person;
+  $("manualPerson").append(option);
+ });
+
+ tasks.forEach(task => {
+  const option = document.createElement("option");
+  option.value = task;
+  option.textContent = task;
+  $("manualTask").append(option);
+ });
+
+ CITIES.forEach(city => {
+  const option = document.createElement("option");
+  option.value = city;
+  option.textContent = city;
+  $("citySelect").append(option);
+ });
+}
+
+function render() {
+ $("peopleList").innerHTML = "";
+ $("taskList").innerHTML = "";
+
+ people.forEach((person, index) => {
+  $("peopleList").append(makeItem(person, "Rimuovi", () => {
+   people.splice(index, 1);
+   results = results.filter(r => r.person !== person);
+   save();
+   render();
+  }));
+ });
+
+ tasks.forEach((task, index) => {
+  $("taskList").append(makeItem(task, "Rimuovi", () => {
+   tasks.splice(index, 1);
+   save();
+   render();
+  }));
+ });
+
+ $("peopleCount").textContent =
+  people.length + (people.length === 1 ? " partecipante" : " partecipanti");
+
+ $("results").innerHTML = "";
+
+ results.forEach(result => {
+  const box = document.createElement("div");
+  box.className = "result";
+
+  const name = document.createElement("strong");
+  name.textContent = "👤 " + result.person;
+
+  const task = document.createElement("span");
+  task.textContent = "🎯 " + result.task;
+
+  box.append(name, task);
+  $("results").append(box);
+ });
+
+ $("cityResult").textContent = destination
+  ? "📍 " + destination
+  : "Destinazione da decidere";
+
+ updateSelects();
+}
+
+$("peopleForm").addEventListener("submit", e => {
+ e.preventDefault();
+ const name = $("personInput").value.trim();
+ if (!name) return;
+
+ if (people.some(p => p.toLowerCase() === name.toLowerCase())) {
+  alert("Questo partecipante esiste già.");
+  return;
+ }
+
+ people.push(name);
+ $("personInput").value = "";
+ save();
+ render();
+});
+
+$("taskForm").addEventListener("submit", e => {
+ e.preventDefault();
+ if (!unlocked) return;
+
+ const task = $("taskInput").value.trim();
+ if (!task) return;
+
+ if (tasks.some(t => t.toLowerCase() === task.toLowerCase())) {
+  alert("Questo compito esiste già.");
+  return;
+ }
+
+ tasks.push(task);
+ $("taskInput").value = "";
+ save();
+ render();
+});
+
+function assign(person, task) {
+ results.push({person, task});
+ save();
+ render();
+}
+
+$("rollTask").addEventListener("click", () => {
+ if (!people.length || !tasks.length) {
+  alert("Aggiungi prima partecipanti e compiti.");
+  return;
+ }
+
+ const shuffledPeople = [...people].sort(() => Math.random() - .5);
+ const shuffledTasks = [...tasks].sort(() => Math.random() - .5);
+
+ shuffledPeople.forEach((person, index) => {
+  assign(person, shuffledTasks[index % shuffledTasks.length]);
+ });
+});
+
+$("manualAssign").addEventListener("click", () => {
+ const person = $("manualPerson").value;
+ const task = $("manualTask").value;
+
+ if (!person || !task) {
+  alert("Seleziona partecipante e compito.");
+  return;
+ }
+
+ assign(person, task);
+});
+
+function setTaskMode(mode) {
+ const dice = mode === "dice";
+ $("diceSection").classList.toggle("hidden", !dice);
+ $("manualSection").classList.toggle("hidden", dice);
+ $("diceMode").classList.toggle("active", dice);
+ $("manualMode").classList.toggle("active", !dice);
+}
+
+$("diceMode").onclick = () => setTaskMode("dice");
+$("manualMode").onclick = () => setTaskMode("manual");
+
+function setCityMode(mode) {
+ const dice = mode === "dice";
+ $("cityDice").classList.toggle("hidden", !dice);
+ $("cityManual").classList.toggle("hidden", dice);
+ $("cityDiceMode").classList.toggle("active", dice);
+ $("cityManualMode").classList.toggle("active", !dice);
+}
+
+$("cityDiceMode").onclick = () => setCityMode("dice");
+$("cityManualMode").onclick = () => setCityMode("manual");
+
+function chooseCity(city) {
+ destination = city;
+ save();
+ render();
+}
+
+$("rollCity").onclick = () => {
+ const city = CITIES[Math.floor(Math.random() * CITIES.length)];
+ chooseCity(city);
+};
+
+$("confirmCity").onclick = () => {
+ chooseCity($("citySelect").value);
+};
+
+$("copySummary").onclick = async () => {
+ let message = "⚔️ GROUPOUT\n\n";
+ message += "PARTECIPANTI\n";
+ message += people.length ? people.map(p => "• " + p).join("\n") : "Nessuno";
+
+ message += "\n\nCOMPITI\n";
+ message += results.length
+  ? results.map(r => "• " + r.person + ": " + r.task).join("\n")
+  : "Nessun compito assegnato";
+
+ message += "\n\nDESTINAZIONE\n" + (destination || "Da decidere");
+
+ try {
+  await navigator.clipboard.writeText(message);
+  $("copyMessage").textContent = "Riepilogo copiato! Incollalo su WhatsApp.";
+ } catch {
+  $("copyMessage").textContent = "Copia non disponibile in questo browser.";
+ }
+};
+
+/* ACCESSO OBBLIGATORIO */
+$("unlockForm").addEventListener("submit", e => {
+ e.preventDefault();
+
+ if ($("password").value === PASSWORD) {
+  unlocked = true;
   $("siteLock").classList.add("hidden");
-}
-
-$("unlockForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  if($("sitePassword").value === PASSWORD){
-    unlock();
-    $("error").textContent="";
-    $("sitePassword").value="";
-  }else{
-    $("error").textContent="Password errata. Riprova.";
-    $("sitePassword").value="";
-  }
+  $("error").textContent = "";
+  $("password").value = "";
+ } else {
+  $("error").textContent = "Password errata. Riprova.";
+  $("password").value = "";
+ }
 });
 
-$("lockButton").addEventListener("click",()=>{
-  $("siteLock").classList.remove("hidden");
-  $("sitePassword").value="";
-  $("sitePassword").focus();
+$("lockButton").addEventListener("click", () => {
+ unlocked = false;
+ $("siteLock").classList.remove("hidden");
+ $("password").value = "";
+ $("password").focus();
 });
-
-function render(){
-  $("peopleList").innerHTML="";
-  people.forEach((person,index)=>{
-    const el=document.createElement("div");
-    el.className="person";
-    const name=document.createElement("span");
-    name.textContent=person;
-    const del=document.createElement("button");
-    del.className="danger";
-    del.textContent="Rimuovi";
-    del.onclick=()=>{
-      people.splice(index,1);
-      results=results.filter(r=>r.person!==person);
-      save();render();
-    };
-    el.append(name,del);
-    $("peopleList").append(el);
-  });
-
-  $("taskList").innerHTML="";
-  tasks.forEach((task,index)=>{
-    const el=document.createElement("div");
-    el.className="task";
-    const name=document.createElement("span");
-    name.textContent=task;
-    const del=document.createElement("button");
-    del.className="danger";
-    del.textContent="Rimuovi";
-    del.onclick=()=>{
-      tasks.splice(index,1);
-      save();render();
-    };
-    el.append(name,del);
-    $("taskList").append(el);
-  });
-
-  fillSelects();
-  renderResults();
-  $("destinationResult").textContent=destination
-    ? "📍 Destinazione scelta: "+destination
-    : "Destinazione non ancora scelta.";
-}
-
-function fillSelects(){
-  $("manualPerson").innerHTML="";
-  $("manualTask").innerHTML="";
-  $("destinationSelect").innerHTML="";
-
-  people.forEach(p=>{
-    const o=document.createElement("option");
-    o.value=p;o.textContent=p;
-    $("manualPerson").append(o);
-  });
-  tasks.forEach(t=>{
-    const o=document.createElement("option");
-    o.value=t;o.textContent=t;
-    $("manualTask").append(o);
-  });
-  destinations.forEach(d=>{
-    const o=document.createElement("option");
-    o.value=d;o.textContent=d;
-    $("destinationSelect").append(o);
-  });
-}
-
-function renderResults(){
-  $("taskResults").innerHTML="";
-  results.forEach(r=>{
-    const el=document.createElement("div");
-    el.className="result";
-    el.innerHTML="<strong></strong><br><span></span>";
-    el.querySelector("strong").textContent=r.person;
-    el.querySelector("span").textContent=r.task;
-    $("taskResults").append(el);
-  });
-}
-
-$("addPerson").onclick=()=>{
-  const value=$("personInput").value.trim();
-  if(!value)return;
-  if(people.some(p=>p.toLowerCase()===value.toLowerCase())){
-    alert("Questo partecipante esiste già.");
-    return;
-  }
-  people.push(value);
-  $("personInput").value="";
-  save();render();
-};
-
-$("addTask").onclick=()=>{
-  const value=$("taskInput").value.trim();
-  if(!value)return;
-  tasks.push(value);
-  $("taskInput").value="";
-  save();render();
-};
-
-function assign(person,task){
-  results.push({person,task});
-  save();renderResults();
-}
-
-$("rollTask").onclick=()=>{
-  if(!people.length || !tasks.length){
-    alert("Aggiungi prima partecipanti e compiti.");
-    return;
-  }
-  const person=people[Math.floor(Math.random()*people.length)];
-  const task=tasks[Math.floor(Math.random()*tasks.length)];
-  assign(person,task);
-};
-
-$("assignManual").onclick=()=>{
-  const person=$("manualPerson").value;
-  const task=$("manualTask").value;
-  if(!person || !task){
-    alert("Seleziona un partecipante e un compito.");
-    return;
-  }
-  assign(person,task);
-};
-
-function setTaskMode(mode){
-  const random=mode==="random";
-  $("randomAssignment").classList.toggle("hidden",!random);
-  $("manualAssignment").classList.toggle("hidden",random);
-  $("randomMode").classList.toggle("active",random);
-  $("manualMode").classList.toggle("active",!random);
-}
-$("randomMode").onclick=()=>setTaskMode("random");
-$("manualMode").onclick=()=>setTaskMode("manual");
-
-function setDestinationMode(mode){
-  const dice=mode==="dice";
-  $("destinationDice").classList.toggle("hidden",!dice);
-  $("destinationManual").classList.toggle("hidden",dice);
-  $("destinationDiceMode").classList.toggle("active",dice);
-  $("destinationManualMode").classList.toggle("active",!dice);
-}
-$("destinationDiceMode").onclick=()=>setDestinationMode("dice");
-$("destinationManualMode").onclick=()=>setDestinationMode("manual");
-
-function chooseDestination(value){
-  destination=value;
-  save();
-  $("destinationResult").textContent="📍 Destinazione scelta: "+destination;
-}
-
-$("rollDestination").onclick=()=>{
-  const choice=destinations[Math.floor(Math.random()*destinations.length)];
-  chooseDestination(choice);
-};
-
-$("confirmDestination").onclick=()=>{
-  chooseDestination($("destinationSelect").value);
-};
-
-$("copySummary").onclick=async()=>{
-  let message="🎯 GROUP OUT\n\n";
-  message+="👥 PARTECIPANTI\n";
-  message+=people.length?people.map(p=>"• "+p).join("\n"):"Nessuno";
-  message+="\n\n📋 COMPITI\n";
-  message+=results.length
-    ?results.map(r=>"• "+r.person+": "+r.task).join("\n")
-    :"Nessun compito assegnato";
-  message+="\n\n📍 DESTINAZIONE\n"+(destination||"Da decidere");
-  try{
-    await navigator.clipboard.writeText(message);
-    $("copyMessage").textContent="Riepilogo copiato! Puoi incollarlo su WhatsApp.";
-  }catch(e){
-    $("copyMessage").textContent="Impossibile copiare automaticamente.";
-  }
-};
 
 render();
+
+})();
 </script>
 </body>
 </html>
